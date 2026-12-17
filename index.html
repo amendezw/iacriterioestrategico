@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA con Criterio Estratégico · Programa ejecutivo de 20 horas</title>
+<meta name="description" content="Liderando la implementación de IA en la empresa. Decide dónde va la IA en tu área, qué controlar, quién responde y cuándo decir que no. Programa ejecutivo de 20 horas.">
+<meta property="og:title" content="IA con Criterio Estratégico · Programa ejecutivo de 20 horas">
+<meta property="og:description" content="Noventa y cinco de cada cien pilotos de IA no devuelven un peso. Aprende a decidir dónde va la IA en tu área y quién responde por ella.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#161233">
+<link rel="preload" href="fonts/sg-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nr-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Space Grotesk';src:url('fonts/sg-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('fonts/sg-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('fonts/sg-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/nr-300.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/nr-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/nr-400i.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jb-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jb-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#12151A; --paper:#F7F5F2; --paper2:#EFEBE5; --rule:#D8D2C9;
+  --muted:#6E6A63; --muted2:#96918A; --body:#2E3138; --white:#fff;
+  --ac:#4A3FA8; --ac-l:#EDE9FC; --dk:#161233;
+  --ac2:#18C7BC; --ac2-d:#0E8F88;
+  --max:880px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Newsreader',Georgia,serif;
+  font-size:17px;line-height:1.72;color:var(--body);background:var(--paper);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+.eye{
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--ac);margin-bottom:13px;
+}
+.eye.pale{color:rgba(255,255,255,.52)}
+.eye.pale::before{
+  content:'';display:inline-block;width:6px;height:6px;margin-right:10px;
+  vertical-align:1px;background:var(--ac2);box-shadow:0 0 10px rgba(24,199,188,.9);
+}
+
+/* ═══ HEADER ═══ */
+header{position:relative;background:var(--dk);color:#fff;padding:62px 0 0;overflow:hidden}
+header::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 82%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 82%);
+}
+header::after{
+  content:'';position:absolute;top:-220px;right:-140px;width:520px;height:520px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(24,199,188,.26),rgba(108,90,255,.26) 46%,transparent 72%);
+}
+header .wrap{position:relative;z-index:1}
+.hzline{height:3px;background:linear-gradient(90deg,var(--ac2) 0%,#2FA6D9 34%,#6C5AFF 66%,rgba(74,63,168,0) 100%)}
+.tagline{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(14.5px,2.2vw,17px);letter-spacing:-.012em;color:var(--ac2);margin:-6px 0 16px}
+h1{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:clamp(33px,6.4vw,48px);font-weight:700;
+  letter-spacing:-.036em;line-height:1.02;color:#fff;margin-bottom:14px;
+}
+.sub{
+  font-weight:300;font-size:clamp(15.5px,2.5vw,18.5px);line-height:1.5;
+  color:rgba(255,255,255,.68);max-width:30em;
+}
+.specs{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:36px;border-top:1px solid rgba(255,255,255,.15);
+}
+.spec{padding:17px 18px 24px 0;position:relative}
+.spec::before{content:'';position:absolute;top:-1px;left:0;width:20px;height:2px;background:linear-gradient(90deg,var(--ac2),rgba(24,199,188,0))}
+.spec-l{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:rgba(255,255,255,.44);display:block;margin-bottom:5px;
+}
+.spec-v{
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;
+  color:rgba(255,255,255,.95);letter-spacing:-.01em;
+}
+
+/* ═══ SECTIONS ═══ */
+main{padding:54px 0 0}
+section{margin-bottom:54px}
+h2{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(21px,3.7vw,27px);
+  font-weight:500;letter-spacing:-.03em;line-height:1.18;
+  color:var(--ink);margin-bottom:16px;
+}
+h2.hook{font-size:clamp(24px,4.6vw,34px);font-weight:700;letter-spacing:-.036em;line-height:1.08;margin-bottom:22px}
+p{margin-bottom:15px}
+p:last-child{margin-bottom:0}
+.lead{font-size:clamp(17.5px,2.3vw,19.5px);line-height:1.66}
+.punch{
+  font-family:'Space Grotesk',sans-serif;font-weight:500;
+  font-size:clamp(17px,2.4vw,20px);letter-spacing:-.022em;
+  line-height:1.4;color:var(--ink);margin:22px 0 0;
+}
+.sub-h{
+  font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:16px;
+  letter-spacing:-.015em;color:var(--ink);margin:26px 0 10px;
+}
+
+/* ═══ QUOTE ═══ */
+.quote{
+  position:relative;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:34px 0 30px;margin:0;
+  background:linear-gradient(100deg,rgba(74,63,168,.05),rgba(24,199,188,.04) 42%,transparent 72%);
+}
+.quote::before{
+  content:'◇';position:absolute;top:0;left:-1px;transform:translateY(-52%);
+  font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ac);
+  background:var(--paper);padding:0 10px 0 0;line-height:1;
+}
+.quote blockquote{
+  font-size:clamp(19px,3vw,25px);line-height:1.42;color:var(--ink);
+  font-style:italic;font-weight:300;letter-spacing:-.01em;margin-bottom:16px;
+}
+.quote cite{
+  font-family:'JetBrains Mono',monospace;font-style:normal;
+  font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2);
+}
+
+/* ═══ CHALLENGE ═══ */
+.chal{
+  position:relative;padding:4px 0 4px 26px;border-left:3px solid var(--ac);
+  border-image:linear-gradient(180deg,var(--ac),var(--ac2)) 1;
+}
+.chal h2{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,4vw,30px);
+  font-weight:700;letter-spacing:-.034em;line-height:1.12;margin-bottom:16px;
+}
+.chal p{font-size:clamp(16.5px,2.2vw,18px);line-height:1.64}
+
+/* ═══ SITUACIONES ═══ */
+.sits{list-style:none;margin:6px 0 0}
+.sits li{position:relative;padding-left:30px;margin-bottom:17px;font-size:16.5px;line-height:1.6}
+.sits li:last-child{margin-bottom:0}
+.sits li::before{
+  content:'→';position:absolute;left:0;top:0;
+  font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ac);line-height:1.75;
+}
+
+/* ═══ ROLES ═══ */
+.roles{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.role{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  background:var(--white);border:1px solid var(--rule);
+  padding:6px 12px;color:var(--body);border-radius:2px;
+}
+
+/* ═══ NECESITAS ═══ */
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.need{padding:18px 20px;border-radius:2px}
+.need-no{background:var(--paper2);border:1px solid var(--rule)}
+.need-si{background:var(--ac-l);border:1px solid #D9D1F5}
+.need-l{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;display:block;margin-bottom:7px;
+}
+.need-no .need-l{color:var(--muted)}
+.need-si .need-l{color:var(--ac)}
+.need p{font-size:15.5px;line-height:1.56;color:var(--body)}
+
+/* ═══ STATEMENT ═══ */
+.stmt{
+  position:relative;overflow:hidden;color:#fff;padding:38px 40px;border-radius:3px;
+  background:linear-gradient(135deg,#12151A 0%,#171331 72%,#1A1640 100%);
+}
+.stmt::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.8),transparent 70%);
+  mask-image:linear-gradient(200deg,rgba(0,0,0,.8),transparent 70%);
+}
+.stmt::after{
+  content:'';position:absolute;right:-110px;bottom:-150px;width:360px;height:360px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(24,199,188,.22),transparent 68%);
+}
+.stmt > *{position:relative;z-index:1}
+.stmt .big{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3.9vw,30px);
+  font-weight:700;letter-spacing:-.032em;line-height:1.14;color:#fff;margin-bottom:16px;
+}
+.stmt p{font-size:17px;line-height:1.62;color:rgba(255,255,255,.72);margin:0}
+.stmt strong{color:#fff;font-weight:400}
+
+/* ═══ ANTES / DESPUÉS ═══ */
+.shift{border:1px solid var(--rule);background:var(--white);border-radius:2px;overflow:hidden;margin-top:22px}
+.shift-head{display:grid;grid-template-columns:1fr 1fr;background:var(--paper2);border-bottom:1px solid var(--rule)}
+.shift-head div{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;
+}
+.shift-head .h-now{color:var(--muted)}
+.shift-head .h-aft{color:var(--ac);border-left:1px solid var(--rule)}
+.shift-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.shift-row:last-child{border-bottom:none}
+.shift-row > div{padding:16px 20px;font-size:15.5px;line-height:1.5}
+.s-now{color:var(--muted)}
+.s-aft{
+  border-left:1px solid var(--rule);color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;letter-spacing:-.012em;
+}
+.m-lbl{display:none}
+
+/* ═══ CARDS ═══ */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--white);border:1px solid var(--rule);padding:19px 21px;border-radius:2px}
+.card-l{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ac);display:block;margin-bottom:7px;
+}
+.card h3{
+  font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:500;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-bottom:6px;
+}
+.card p{font-size:15px;line-height:1.56;color:var(--muted)}
+.card,.aft{transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover,.aft:hover{
+  border-color:#BDB4EA;transform:translateY(-2px);
+  box-shadow:0 8px 22px -14px rgba(74,63,168,.55);
+}
+
+/* ═══ HERRAMIENTAS ═══ */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.tool{background:var(--white);padding:20px 22px 21px;position:relative;transition:background .2s}
+.tool::before{
+  content:'';position:absolute;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s ease;
+}
+.tool:hover::before{width:100%}
+.tool:hover{background:#FCFBFF}
+.tool-n{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.1em;color:var(--ac);display:block;margin-bottom:9px;
+}
+.tool h3{
+  font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:500;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-bottom:3px;
+}
+.tool .attr{font-style:italic;font-size:14px;color:var(--muted2);display:block;margin-bottom:7px}
+.tool p{font-size:14.8px;line-height:1.55;color:var(--muted)}
+
+/* ═══ ENTREGABLES ═══ */
+.deliver{background:var(--paper2);border-left:3px solid var(--ac);padding:24px 26px;border-radius:0 2px 2px 0}
+.deliver ol{list-style:none;counter-reset:d}
+.deliver li{counter-increment:d;position:relative;padding-left:34px;margin-bottom:13px;font-size:16px;line-height:1.55}
+.deliver li:last-child{margin-bottom:0}
+.deliver li::before{
+  content:counter(d,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ac);
+}
+.deliver li strong{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15.5px;color:var(--ink)}
+.deliver .kicker{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:15.5px;line-height:1.55;color:var(--body);
+}
+.deliver .kicker strong{font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--ink)}
+
+/* ═══ TEMARIO ═══ */
+.block{
+  background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--ac);
+  border-radius:0 2px 2px 0;margin-bottom:20px;overflow:hidden;
+}
+.block:nth-of-type(2){border-left-color:#5A4CC6}
+.block:nth-of-type(3){border-left-color:#4F63C9}
+.block:nth-of-type(4){border-left-color:#3A8FBE}
+.block:nth-of-type(5){border-left-color:var(--ac2)}
+.block-head{
+  background:linear-gradient(100deg,var(--ac-l),rgba(24,199,188,.10) 120%);
+  padding:16px 24px 17px;border-bottom:1px solid var(--rule);
+  display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 14px;position:relative;
+}
+.bh-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
+.b-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ac);width:100%;
+}
+.b-title{
+  font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:500;
+  letter-spacing:-.025em;color:var(--ink);line-height:1.2;
+}
+.b-q{font-style:italic;font-size:14.5px;color:var(--muted);line-height:1.4}
+.b-hrs{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ac);white-space:nowrap;
+}
+.item{display:grid;grid-template-columns:82px 1fr;gap:0 18px;padding:15px 24px 16px;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:none}
+.t-range{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted2);padding-top:4px;white-space:nowrap}
+.i-title{
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:500;
+  letter-spacing:-.018em;color:var(--ink);line-height:1.3;margin-bottom:4px;
+}
+.i-desc{font-size:15px;line-height:1.56;color:var(--muted)}
+
+/* ═══ NOTA ═══ */
+.note{
+  background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--muted2);
+  padding:18px 22px;border-radius:0 2px 2px 0;
+}
+.note .eye{color:var(--muted2);margin-bottom:6px}
+.note p{font-size:15.5px;line-height:1.58;color:var(--muted)}
+
+/* ═══ DESPUÉS ═══ */
+.after{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.aft{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--ac);padding:19px 20px;border-radius:0 0 2px 2px}
+.aft h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:500;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
+.aft p{font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* ═══ CTA ═══ */
+.cta{
+  position:relative;overflow:hidden;color:#fff;border-radius:3px;padding:44px 40px 40px;
+  background:linear-gradient(145deg,#161233 0%,#1C1740 58%,#141A38 100%);
+}
+.cta::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(130% 110% at 85% 0%,rgba(0,0,0,.9),transparent 68%);
+  mask-image:radial-gradient(130% 110% at 85% 0%,rgba(0,0,0,.9),transparent 68%);
+}
+.cta::after{
+  content:'';position:absolute;left:-120px;bottom:-180px;width:420px;height:420px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(24,199,188,.20),transparent 68%);
+}
+.cta > *{position:relative;z-index:1}
+.cta-mark{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ac2);margin-bottom:16px;
+}
+.cta h2{
+  color:#fff;margin-bottom:14px;font-weight:700;letter-spacing:-.036em;
+  font-size:clamp(23px,4.2vw,32px);line-height:1.1;
+}
+.cta p{color:rgba(255,255,255,.7);font-size:17px;line-height:1.6;margin-bottom:0;max-width:36em}
+.cta p + p{margin-top:14px}
+.cta .close{
+  font-family:'Space Grotesk',sans-serif;font-weight:500;color:#fff;
+  font-size:clamp(16px,2.3vw,19px);letter-spacing:-.02em;line-height:1.4;
+  margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
+}
+
+/* ═══ FOOTER ═══ */
+footer{border-top:1px solid var(--rule);margin-top:54px;padding:26px 0 46px}
+.foot-in{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:.07em;color:var(--muted2);text-transform:uppercase;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  header{padding-top:42px}
+  .specs{grid-template-columns:1fr 1fr}
+  .spec{padding:14px 12px 18px 0}
+  .grid2,.tools,.needs,.after{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr;gap:0;padding:14px 18px 15px}
+  .t-range{padding-top:0;margin-bottom:3px;font-size:10px}
+  .block-head{padding:14px 18px 15px}
+  .b-q{display:block;width:100%}
+  .b-hrs{position:absolute;top:14px;right:18px}
+  .b-title{font-size:18px}
+  .stmt{padding:28px 22px}
+  .cta{padding:32px 22px 30px}
+  .deliver{padding:20px 20px}
+  .sits li{font-size:16px;padding-left:26px}
+  .chal{padding-left:18px}
+  main{padding-top:38px}
+  section{margin-bottom:44px}
+  /* antes/después apilado */
+  .shift-head{display:none}
+  .shift-row{grid-template-columns:1fr;border-bottom:none}
+  .shift-row > div{padding:12px 18px}
+  .s-now{padding-bottom:4px!important;border-bottom:none}
+  .s-aft{border-left:none;border-bottom:1px solid var(--rule);padding-top:4px!important;padding-bottom:16px!important}
+  .shift-row:last-child .s-aft{border-bottom:none}
+  .m-lbl{
+    display:block;font-family:'JetBrains Mono',monospace;font-size:9px;
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;
+  }
+  .s-now .m-lbl{color:var(--muted2)}
+  .s-aft .m-lbl{color:var(--ac)}
+}
+@media(max-width:400px){.specs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card:hover,.aft:hover{transform:none}
+}
+@media print{
+  .cta,footer{display:none}
+  header{padding-top:24px}
+  .block,.tool,.card{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eye pale">Educación ejecutiva · 20 horas</div>
+    <h1>IA con Criterio Estratégico</h1>
+    <p class="tagline">Liderando la implementación de IA en la empresa</p>
+    <p class="sub">Noventa y cinco de cada cien pilotos de IA no devuelven un peso, y casi nunca es culpa de la tecnología. Aprende a decidir dónde va la IA en tu área, qué controlar, quién responde y cuándo decir que no.</p>
+    <div class="specs">
+      <div class="spec"><span class="spec-l">Duración</span><span class="spec-v">20 horas</span></div>
+      <div class="spec"><span class="spec-l">Estructura</span><span class="spec-v">5 bloques de 4 h</span></div>
+      <div class="spec"><span class="spec-l">Modalidad</span><span class="spec-v">Presencial o virtual</span></div>
+      <div class="spec"><span class="spec-l">Grupo</span><span class="spec-v">Máximo 25 personas</span></div>
+    </div>
+  </div>
+</header>
+<div class="hzline"></div>
+
+<main class="wrap">
+
+  <!-- ─── APERTURA ─── -->
+  <section>
+    <h2 class="hook">La IA ya entró a tu área.<br>Nadie decidió para qué.</h2>
+    <p class="lead">Tu equipo ya la está usando. En los correos que redacta, en los informes que resume, en el análisis que alguien pegó en una herramienta gratuita sin preguntarle a nadie. No hay una política, no hay un criterio y no hay un responsable: hay gente resolviendo como puede, con lo que encontró.</p>
+    <p>Mientras tanto, arriba se compran licencias. Alguien vio una demo que funcionó perfecto, se firmó un piloto y el piloto va a morir como mueren casi todos. No porque la tecnología falle, sino porque nadie definió qué problema resolvía, con qué datos, con qué métrica ni quién responde cuando se equivoca.</p>
+    <p>Entre esas dos cosas —el uso silvestre de abajo y la compra entusiasta de arriba— hay un lugar vacío. Es el de alguien que conozca el proceso de verdad, que entienda qué puede y qué no puede hacer un modelo, y que sepa traducir lo uno a lo otro. Ese lugar es tuyo si lo tomas.</p>
+    <p>Porque la pregunta difícil nunca fue cómo escribir un prompt. Es cuáles de los veinte procesos que diriges aguantan un error de la máquina y cuáles no. Qué vale más: automatizar o rehacer. En qué punto exacto tiene que haber un humano revisando, con qué información y con poder real de decir que no. Y qué vas a responder cuando te pregunten cuánto ahorró.</p>
+    <p>Eso no lo contesta la herramienta. Lo contesta el criterio, y el criterio se construye.</p>
+    <p class="punch">Dejas de recibir la IA. Empiezas a dirigirla.</p>
+  </section>
+
+  <!-- ─── CITA ─── -->
+  <section class="quote">
+    <blockquote>«En esencia, todos los modelos están equivocados, pero algunos son útiles.»</blockquote>
+    <cite>George Box · estadístico · Empirical Model-Building and Response Surfaces, 1987</cite>
+  </section>
+
+  <!-- ─── EL RETO ─── -->
+  <section>
+    <div class="chal">
+      <h2>El criterio no lo tiene el proveedor. Lo tienes tú.</h2>
+      <p>Ningún vendedor de software conoce tu proceso. Ningún consultor sabe cuál de tus excepciones es la que rompe todo. Y ningún modelo, por bueno que sea, puede decidir cuánto error tolera tu operación un martes a las once de la mañana.</p>
+      <p>Esa información la tienes tú, y es exactamente la que falta en la mesa donde se está decidiendo cuánto se invierte. Lo que hace falta es el otro lado: entender cómo funciona un modelo, dónde falla, qué cuesta de verdad y cómo se mide. Eso es lo que se aprende acá.</p>
+    </div>
+  </section>
+
+  <!-- ─── PARA QUIÉN ES ─── -->
+  <section>
+    <div class="eye">Para quién es</div>
+    <h2>Para quien va a responder por el resultado</h2>
+    <p class="lead">Diriges un equipo, un proceso o un área. Cuando la IA entre de verdad a tu operación, el que va a responder por lo que salga bien o mal eres tú, no el proveedor.</p>
+
+    <p class="sub-h">Este programa es para ti si te reconoces acá:</p>
+    <ul class="sits">
+      <li>Tu equipo ya usa IA todos los días y no existe ninguna regla escrita sobre qué se puede pegar en esas herramientas y qué no.</li>
+      <li>Te pidieron «una propuesta de IA para el área» y no sabes por dónde empezar a priorizar, ni cómo justificar la que escojas.</li>
+      <li>Viste una demo impecable y te quedó la duda de qué pasa cuando se enfrente a tus casos reales, los raros incluidos.</li>
+      <li>Vas a tener que decir en un comité cuánto ahorró o cuánto rindió, y hoy no tienes ni la línea base ni la métrica para sostenerlo.</li>
+      <li>Te incómoda aprobar algo que no entiendes del todo, y te incómoda más frenarlo sin argumentos y quedar como el que no deja avanzar.</li>
+    </ul>
+
+    <p class="sub-h" style="margin-top:30px">Cargos típicos de quienes lo cursan</p>
+    <div class="roles">
+      <span class="role">Jefes y coordinadores de área</span>
+      <span class="role">Líderes de equipo</span>
+      <span class="role">Gerentes de primera línea</span>
+      <span class="role">Dueños de proceso</span>
+      <span class="role">Analistas sénior</span>
+      <span class="role">Especialistas técnicos</span>
+      <span class="role">Responsables de operación, servicio o riesgo</span>
+    </div>
+
+    <div class="needs">
+      <div class="need need-no">
+        <span class="need-l">No necesitas</span>
+        <p>Saber programar, ni estadística, ni haber implementado tecnología antes. Tampoco un cargo directivo.</p>
+      </div>
+      <div class="need need-si">
+        <span class="need-l">Sí necesitas</span>
+        <p>Un proceso real a cargo con sus datos, sus excepciones y su gente, porque sobre ese proceso vas a trabajar las veinte horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LO QUE NO ES ─── -->
+  <section>
+    <div class="stmt">
+      <div class="big">No es un curso de herramientas.</div>
+      <p>No sales sabiendo usar la herramienta de moda, porque en un año será otra. Sales con <strong>un método para decidir dónde conviene meter IA en tu operación, cómo probar que sirve, dónde poner el control humano y qué responder cuando te pidan cuentas.</strong> Eso no caduca con la próxima versión del modelo.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── ANTES / DESPUÉS ─── -->
+  <section>
+    <div class="eye">La distancia que vas a recorrer</div>
+    <h2>Veinte horas separan estas dos columnas</h2>
+    <div class="shift">
+      <div class="shift-head">
+        <div class="h-now">Hoy</div>
+        <div class="h-aft">Al terminar</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>Tu equipo usa IA sin reglas y prefieres no preguntar demasiado.</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Tienes una política de una página que tu equipo entiende y puede cumplir.</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>«Deberíamos usar IA en esto» es toda la propuesta.</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Llegas con tres casos priorizados por valor, riesgo y esfuerzo, y con el que descartaste explicado.</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>La demo te convenció porque funcionó con los ejemplos del vendedor.</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Lo pruebas contra tus propios casos difíciles antes de firmar nada.</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>El control humano es «que alguien lo revise».</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Está diseñado: quién, con qué información, en cuánto tiempo y con poder real de rechazar.</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>No sabrías decir cuánto ahorró ni cómo medirlo.</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Tienes línea base, métrica y costo total sobre la mesa.</div>
+      </div>
+      <div class="shift-row">
+        <div class="s-now"><span class="m-lbl">Hoy</span>Apruebas o frenas por intuición, y en ambos casos quedas expuesto.</div>
+        <div class="s-aft"><span class="m-lbl">Al terminar</span>Decides con argumentos que resisten tanto al entusiasta como al escéptico.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── QUÉ VAS A SABER HACER ─── -->
+  <section>
+    <div class="eye">Qué vas a saber hacer</div>
+    <h2>Seis cosas que hoy no puedes hacer y en veinte horas sí</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Elegir dónde sí y dónde no</h3>
+        <p>Mirar los procesos de tu área y decir con argumentos cuáles aguantan IA, cuáles no y en qué orden conviene ir.</p>
+      </div>
+      <div class="card">
+        <h3>Desarmar una demo</h3>
+        <p>Reconocer qué está probando de verdad una demostración y qué está escondiendo, y pedir la prueba que sí importa.</p>
+      </div>
+      <div class="card">
+        <h3>Poner números sobre la mesa</h3>
+        <p>Construir el caso de negocio completo: línea base, métrica, costo total y el punto donde deja de valer la pena.</p>
+      </div>
+      <div class="card">
+        <h3>Diseñar el control humano</h3>
+        <p>Decidir en qué punto exacto interviene una persona, con qué información y con cuánto poder real de decir que no.</p>
+      </div>
+      <div class="card">
+        <h3>Saber si la salida sirve</h3>
+        <p>Armar un set de pruebas con tus propios casos difíciles y medir, en vez de confiar en la impresión de la primera semana.</p>
+      </div>
+      <div class="card">
+        <h3>Responder por lo que apruebas</h3>
+        <p>Dejar por escrito quién responde, qué queda registrado y qué pasa cuando el sistema se equivoca.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── HERRAMIENTAS ─── -->
+  <section>
+    <div class="eye">Herramientas y marcos de trabajo</div>
+    <h2>Los nueve instrumentos con los que vas a decidir</h2>
+    <p class="lead">No son conceptos para memorizar. Son los mismos marcos con los que se gobierna la IA en las empresas que sí la llevaron a producción, más los instrumentos de decisión que vas a salir usando con tus propios procesos adentro.</p>
+    <div class="tools" style="margin-top:22px">
+      <div class="tool">
+        <span class="tool-n">01</span>
+        <h3>Inventario de IA del área</h3>
+        <span class="attr">Lo oficial y lo silvestre</span>
+        <p>Qué está corriendo hoy, quién lo usa, con qué datos y bajo qué permiso. Casi siempre es más de lo que la organización cree.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">02</span>
+        <h3>Ficha de aptitud del proceso</h3>
+        <span class="attr">Volumen, variabilidad, costo del error</span>
+        <p>Cuatro preguntas que separan un proceso donde la IA rinde de uno donde solo agrega riesgo.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">03</span>
+        <h3>Matriz valor × factibilidad × riesgo</h3>
+        <span class="attr">Priorización de cartera</span>
+        <p>Para ordenar diez ideas en una secuencia defendible, y para explicar por qué la favorita del jefe no va primero.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">04</span>
+        <h3>Caso de negocio con costo total</h3>
+        <span class="attr">Línea base y métrica</span>
+        <p>Licencias, integración, preparación de datos, supervisión humana y gestión del cambio. El costo real nunca es la licencia.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">05</span>
+        <h3>Escala de autonomía</h3>
+        <span class="attr">Cuatro niveles de control</span>
+        <p>El humano decide, aprueba, supervisa o audita. Elegir mal el nivel es el error más caro y el más frecuente.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">06</span>
+        <h3>Diseño del punto de control humano</h3>
+        <span class="attr">Human in the loop</span>
+        <p>Quién revisa, con qué información a la vista, en cuánto tiempo y con qué poder real de rechazar. Un control sin esas cuatro cosas es decorativo.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">07</span>
+        <h3>Set de evaluación propio</h3>
+        <span class="attr">Tus casos difíciles</span>
+        <p>Entre veinte y treinta casos de tu operación, con la respuesta correcta conocida, para medir en vez de opinar.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">08</span>
+        <h3>NIST AI RMF e ISO/IEC 42001</h3>
+        <span class="attr">Gobernar, mapear, medir, gestionar</span>
+        <p>Los dos marcos de referencia internacionales: uno da el proceso de riesgo, el otro el sistema de gestión certificable. Qué exigirle a un proveedor y qué puedes prometer tú.</p>
+      </div>
+      <div class="tool">
+        <span class="tool-n">09</span>
+        <h3>Política de uso de IA del área</h3>
+        <span class="attr">Entregable final</span>
+        <p>Una página: qué se puede, qué no, qué datos nunca salen, quién aprueba y qué queda registrado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUÉ TE LLEVAS ─── -->
+  <section>
+    <div class="eye">Qué te llevas</div>
+    <h2>Cuatro entregables sobre tu propia operación, no sobre casos ajenos</h2>
+    <div class="deliver">
+      <ol>
+        <li><strong>El inventario de IA de tu área</strong> y tu cartera de casos priorizada</li>
+        <li><strong>El caso de negocio completo</strong> del primer caso, con línea base, métrica y costo total</li>
+        <li><strong>El diseño del circuito humano</strong> y tu set de evaluación con casos reales</li>
+        <li><strong>La política de uso de IA de tu área</strong>, en una página</li>
+      </ol>
+      <p class="kicker"><strong>Todo se construye dentro del taller.</strong> No hay trabajo para la casa ni teoría que aplicar después: sales del último bloque con los cuatro documentos terminados y listos para poner sobre una mesa.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── TEMARIO ─── -->
+  <section id="temario">
+    <div class="eye">Temario detallado</div>
+    <h2>Cinco bloques de cuatro horas</h2>
+
+    <article class="block">
+      <div class="block-head">
+        <div class="bh-left">
+          <span class="b-num">Bloque 01</span>
+          <span class="b-title">Por qué fracasa casi todo</span>
+          <span class="b-q">¿Por qué el 95 % de los pilotos no devuelve un peso?</span>
+        </div>
+        <span class="b-hrs">4 horas</span>
+      </div>
+      <div class="item"><div class="t-range">0:00–0:50</div><div>
+        <div class="i-title">Inventario de IA real del grupo</div>
+        <div class="i-desc">Qué está corriendo hoy en el área de cada participante: lo aprobado, lo comprado y lo que la gente usa sin permiso. La IA silvestre y lo que ya se está filtrando por ella.</div></div></div>
+      <div class="item"><div class="t-range">0:50–1:45</div><div>
+        <div class="i-title">Qué es y qué no es un modelo</div>
+        <div class="i-desc">Cómo funciona de verdad un modelo de lenguaje, en términos operativos y sin matemáticas. Por qué inventa, por qué suena seguro cuando se equivoca y qué tipo de tarea le queda bien.</div></div></div>
+      <div class="item"><div class="t-range">1:45–2:40</div><div>
+        <div class="i-title">La evidencia del fracaso</div>
+        <div class="i-desc">Las cifras de abandono y sus causas reales: problema mal definido, datos que no existen, métrica que nadie fijó y nadie responsable. El patrón se repite y es reconocible.</div></div></div>
+      <div class="item"><div class="t-range">2:40–3:25</div><div>
+        <div class="i-title">El costo de no decidir</div>
+        <div class="i-desc">Qué cuesta no tener política: fuga de información, decisiones sin trazabilidad, dependencia de un proveedor y trabajo duplicado.</div></div></div>
+      <div class="item"><div class="t-range">3:25–4:00</div><div>
+        <div class="i-title">Mapa de partida</div>
+        <div class="i-desc">Cada participante deja por escrito el estado real de la IA en su área y la pregunta que quiere resolver en el programa.</div></div></div>
+    </article>
+
+    <article class="block">
+      <div class="block-head">
+        <div class="bh-left">
+          <span class="b-num">Bloque 02</span>
+          <span class="b-title">Dónde sí vale la pena</span>
+          <span class="b-q">¿Cuáles de tus procesos aguantan una máquina que a veces se equivoca?</span>
+        </div>
+        <span class="b-hrs">4 horas</span>
+      </div>
+      <div class="item"><div class="t-range">0:00–0:50</div><div>
+        <div class="i-title">Anatomía de un proceso ante la IA</div>
+        <div class="i-desc">Las cuatro variables que deciden: volumen, variabilidad, tolerancia al error y costo del error. Por qué el proceso más visible casi nunca es el mejor candidato.</div></div></div>
+      <div class="item"><div class="t-range">0:50–1:50</div><div>
+        <div class="i-title">Taller de mapeo</div>
+        <div class="i-desc">Cada participante descompone un proceso propio y marca los puntos donde la IA aportaría, los que debe tocar un humano y los que conviene rediseñar antes de automatizar nada.</div></div></div>
+      <div class="item"><div class="t-range">1:50–2:40</div><div>
+        <div class="i-title">Matriz valor × factibilidad × riesgo</div>
+        <div class="i-desc">Construcción de la cartera de casos del área y defensa del orden elegido. Qué hacer con la idea favorita de la dirección cuando queda de última.</div></div></div>
+      <div class="item"><div class="t-range">2:40–3:30</div><div>
+        <div class="i-title">El caso de negocio completo</div>
+        <div class="i-desc">Línea base, métrica de éxito y costo total: licencias, integración, preparación de datos, supervisión humana y gestión del cambio. Comprar, configurar o construir.</div></div></div>
+      <div class="item"><div class="t-range">3:30–4:00</div><div>
+        <div class="i-title">Crítica cruzada</div>
+        <div class="i-desc">Cada grupo somete su cartera al escrutinio de otro, con las preguntas que haría un comité financiero.</div></div></div>
+    </article>
+
+    <article class="block">
+      <div class="block-head">
+        <div class="bh-left">
+          <span class="b-num">Bloque 03</span>
+          <span class="b-title">Criterio y control humano</span>
+          <span class="b-q">¿Dónde tiene que haber una persona, y con cuánto poder?</span>
+        </div>
+        <span class="b-hrs">4 horas</span>
+      </div>
+      <div class="item"><div class="t-range">0:00–0:50</div><div>
+        <div class="i-title">Cómo falla un sistema de IA</div>
+        <div class="i-desc">Alucinación, sesgo, deriva del modelo y confianza mal calibrada. Cómo se ve cada falla desde la operación y cuál es la que de verdad te va a doler.</div></div></div>
+      <div class="item"><div class="t-range">0:50–1:40</div><div>
+        <div class="i-title">Sesgo de automatización</div>
+        <div class="i-desc">El riesgo mayor no es que la máquina se equivoque: es que nadie la contradiga. Qué pasa con el criterio de un equipo cuando la salida de la máquina llega primero.</div></div></div>
+      <div class="item"><div class="t-range">1:40–2:30</div><div>
+        <div class="i-title">La escala de autonomía</div>
+        <div class="i-desc">Cuatro niveles —decidir, aprobar, supervisar, auditar— con sus costos y sus consecuencias. Cómo elegir el nivel por el costo del error y no por el entusiasmo.</div></div></div>
+      <div class="item"><div class="t-range">2:30–3:30</div><div>
+        <div class="i-title">Taller de diseño del circuito humano</div>
+        <div class="i-desc">Sobre el caso priorizado en el bloque 02: quién revisa, qué ve en pantalla, cuánto tiempo tiene y qué pasa cuando dice que no. Diseño del registro de decisiones.</div></div></div>
+      <div class="item"><div class="t-range">3:30–4:00</div><div>
+        <div class="i-title">Prueba de estrés</div>
+        <div class="i-desc">Cada grupo recibe un escenario de falla y debe mostrar dónde lo habría detenido su diseño.</div></div></div>
+    </article>
+
+    <article class="block">
+      <div class="block-head">
+        <div class="bh-left">
+          <span class="b-num">Bloque 04</span>
+          <span class="b-title">Taller aplicado</span>
+          <span class="b-q">¿Esto que armaste funciona con tus casos reales?</span>
+        </div>
+        <span class="b-hrs">4 horas</span>
+      </div>
+      <div class="item"><div class="t-range">0:00–0:50</div><div>
+        <div class="i-title">Del prompt al procedimiento</div>
+        <div class="i-desc">Instrucciones que otra persona puede repetir y obtener lo mismo. Contexto, formato, criterios de calidad y ejemplos. La diferencia entre un truco personal y un procedimiento del área.</div></div></div>
+      <div class="item"><div class="t-range">0:50–1:50</div><div>
+        <div class="i-title">Trabajo con documentos y datos propios</div>
+        <div class="i-desc">Qué se puede subir y qué no. Cómo acotar un modelo a tus fuentes, qué cambia cuando lo haces y qué sigue fallando igual.</div></div></div>
+      <div class="item"><div class="t-range">1:50–2:40</div><div>
+        <div class="i-title">Agentes y automatizaciones</div>
+        <div class="i-desc">Qué son, qué hacen bien y dónde se rompen. Por qué la cadena de pasos automáticos multiplica el error en vez de sumarlo.</div></div></div>
+      <div class="item"><div class="t-range">2:40–3:30</div><div>
+        <div class="i-title">Taller de evaluación</div>
+        <div class="i-desc">Construcción del set de pruebas propio: entre veinte y treinta casos difíciles del área con la respuesta correcta conocida. Medición y lectura de resultados.</div></div></div>
+      <div class="item"><div class="t-range">3:30–4:00</div><div>
+        <div class="i-title">Prototipo y hallazgos</div>
+        <div class="i-desc">Cada participante muestra qué construyó, qué funcionó y, sobre todo, qué no.</div></div></div>
+    </article>
+
+    <article class="block">
+      <div class="block-head">
+        <div class="bh-left">
+          <span class="b-num">Bloque 05</span>
+          <span class="b-title">Gobierno, riesgo y defensa</span>
+          <span class="b-q">¿Qué respondes cuando te pidan cuentas?</span>
+        </div>
+        <span class="b-hrs">4 horas</span>
+      </div>
+      <div class="item"><div class="t-range">0:00–0:50</div><div>
+        <div class="i-title">Lo que ya es obligatorio</div>
+        <div class="i-desc">Las obligaciones vigentes en Colombia sin necesidad de una ley de IA: datos personales, deber de información, trazabilidad y responsabilidad frente al cliente.</div></div></div>
+      <div class="item"><div class="t-range">0:50–1:40</div><div>
+        <div class="i-title">El panorama que viene</div>
+        <div class="i-desc">La política nacional de IA, los proyectos de ley en curso y el reglamento europeo como referencia de mercado para quien exporta o atiende clientes internacionales.</div></div></div>
+      <div class="item"><div class="t-range">1:40–2:30</div><div>
+        <div class="i-title">Marcos de gobierno</div>
+        <div class="i-desc">NIST AI RMF e ISO/IEC 42001: qué aportan, en qué se diferencian, qué exigirle a un proveedor y qué puede comprometer tu organización sin mentir.</div></div></div>
+      <div class="item"><div class="t-range">2:30–3:20</div><div>
+        <div class="i-title">Tu política de una página</div>
+        <div class="i-desc">Redacción de la política de uso de IA del área: qué se puede, qué no, qué datos nunca salen, quién aprueba y qué queda registrado.</div></div></div>
+      <div class="item"><div class="t-range">3:20–4:00</div><div>
+        <div class="i-title">Defensa final</div>
+        <div class="i-desc">Tres minutos por participante: el caso, el número, el control humano y la respuesta a la pregunta más incómoda que le puedan hacer.</div></div></div>
+    </article>
+
+    <div class="note">
+      <div class="eye">Nota sobre la secuencia</div>
+      <p>Los cinco bloques se dictan en orden. Cada uno produce un insumo que alimenta al siguiente: el caso que se prioriza en el bloque 02 es el que se controla en el 03, se prueba en el 04 y se defiende en el 05.</p>
+    </div>
+  </section>
+
+  <!-- ─── LO QUE CAMBIA DESPUÉS ─── -->
+  <section>
+    <div class="eye">Lo que cambia después</div>
+    <h2>La IA va a llegar a tu área con o sin ti. La diferencia está en si llega dirigida.</h2>
+    <div class="after">
+      <div class="aft">
+        <h3>Dejas de improvisar</h3>
+        <p>Tu equipo tiene reglas claras y tú dejas de mirar para otro lado.</p>
+      </div>
+      <div class="aft">
+        <h3>Te vuelves el interlocutor</h3>
+        <p>Cuando se decide dónde invertir en IA, te buscan a ti, porque eres el único que conoce el proceso y entiende la herramienta.</p>
+      </div>
+      <div class="aft">
+        <h3>Respondes con números</h3>
+        <p>Lo que apruebas tiene línea base, métrica y un control humano diseñado. Y lo que frenas, también tiene argumento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CIERRE ─── -->
+  <section>
+    <div class="cta">
+      <div class="cta-mark">20 h · 5 bloques · 4 entregables</div>
+      <h2>En tu área ya se están tomando decisiones de IA.<br>La pregunta es quién las está tomando.</h2>
+      <p>Veinte horas, cuatro entregables construidos sobre tus propios procesos y un criterio que no caduca con la próxima versión del modelo. El cupo es de veinticinco personas porque todo se trabaja en taller.</p>
+      <p class="close">Dejas de recibir la IA. Empiezas a dirigirla.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>IA con Criterio Estratégico</span>
+    <span>Programa ejecutivo · 20 horas</span>
+  </div>
+</footer>
+
+</body>
+</html>
